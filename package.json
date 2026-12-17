@@ -1,0 +1,30 @@
+{
+  "name": "neq-website",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev:web": "tsc -p tsconfig.web.json --watch",
+    "dev:worker": "wrangler dev",
+    "build": "tsc -p tsconfig.web.json",
+    "types": "wrangler types",
+    "typecheck": "tsc -p tsconfig.worker.json && tsc -p tsconfig.web.json --noEmit",
+    "deploy:dry": "npm run build && wrangler deploy --dry-run"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/naranll/neq-website.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/naranll/neq-website/issues"
+  },
+  "homepage": "https://github.com/naranll/neq-website#readme",
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "wrangler": "^4.175.0"
+  }
+}
