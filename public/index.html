@@ -1,17 +1,27 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="mn">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Norbu Equipment</title>
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/base.css" />
   </head>
   <body>
-    <nav>
-      <a href="#/">Нүүр</a>
-      <a href="#/products">Бүтээгдэхүүн</a>
-    </nav>
-    <main id="page"></main>
+    <header class="site-header">
+      <a class="wordmark" href="#/" aria-label="Norbu Equipment — Нүүр"><span>NORBU</span><small>EQUIPMENT</small></a>
+      <nav id="site-navigation" class="site-nav" aria-label="Үндсэн цэс">
+        <a href="#/">Нүүр</a>
+        <a href="#/products">Техник</a>
+        <a href="#/contact">Холбоо барих</a>
+      </nav>
+      <a class="header-phone" href="tel:+97688106336">+976 8810-6336</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation"><span aria-hidden="true" class="menu-icon"></span>Цэс</button>
+    </header>
+    <main id="page" tabindex="-1"></main>
+    <footer class="site-footer"><span>Norbu Equipment</span><a href="#/contact">Холбоо барих</a><span>Монгол Улс</span></footer>
     <!-- DO NOT TOUCH: main script link-->
     <script type="module" src="/js/main.js"></script>
   </body>
 </html>
+

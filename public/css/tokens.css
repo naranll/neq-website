@@ -1,0 +1,34 @@
+﻿:root {
+  --color-text: #202322;
+  --color-muted: #555b58;
+  --color-surface: #fff;
+  --color-subtle: #f3f4f2;
+  --color-line: #dcdedb;
+  --color-dark: #222725;
+  --color-primary: #b64b16;
+  --color-primary-hover: #91380e;
+  --color-on-primary: #fff;
+  --color-on-dark: #f5f6f4;
+  --color-muted-on-dark: #cdd1ce;
+  --content-width: 1280px;
+  --page-padding: clamp(1rem, 4vw, 3.5rem);
+  --header-height: 72px;
+  --detail-nav-height: 58px;
+  --space-small: .75rem;
+  --space-medium: 1.5rem;
+  --space-large: clamp(2rem, 4vw, 3.5rem);
+  --radius: 3px;
+  --motion-duration: 220ms;
+  --motion-easing: ease-out;
+  --font-body: "Segoe UI", Arial, sans-serif;
+  --font-heading: Arial, "Segoe UI", sans-serif;
+  font-family: var(--font-body);
+  color-scheme: light;
+}
+@media (max-width: 760px) {
+  :root { --header-height: 64px; --detail-nav-height: 96px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-duration: 0ms; }
+}
+
