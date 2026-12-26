@@ -14,59 +14,79 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--color-primary);
   top: 0;
   z-index: 20;
   height: var(--header-height);
-  background: var(--color-surface);
+  background: #fff;
   border-bottom: 1px solid var(--color-line);
 }
+
+/* Logo: NORBU on top, EQUIPMENT underneath stretched to exactly the same width.
+   The grid column is as wide as NORBU; the second line has width 0 + min-width 100%,
+   so it fills that column without making it wider, and its letters are spread out
+   with space-between (see the <span> per letter in public/index.html). */
 .wordmark {
   display: grid;
+  justify-items: start;
+  width: max-content;
   text-decoration: none;
   font-family: var(--font-heading);
-  font-weight: 800;
-  line-height: .95;
-  letter-spacing: -.045em;
+  line-height: 1;
   border-left: 4px solid var(--color-dark);
   padding-left: 10px;
 }
-.wordmark span { font-size: 1.65rem; }
-.wordmark small { font-size: .65rem; letter-spacing: .19em; margin-top: 6px; }
-.site-nav { display: flex; gap: 1.75rem; align-items: center; }
-.site-nav a { display: block; padding: .65rem 0; font-weight: 600; text-decoration: none; border-bottom: 2px solid transparent; }
-.site-nav a[aria-current="page"], .site-nav a:hover { border-color: var(--color-primary); }
-.header-phone { font-weight: 700; text-decoration: none; white-space: nowrap; }
-.header-phone:hover { color: var(--color-primary); }
-.header-phone-icon { display: none; }
+.wordmark-name { font-size: 2.15rem; font-weight: 900; letter-spacing: 0; line-height: .9; }
+.wordmark-sub { display: flex; justify-content: space-between; width: 0; min-width: 100%; margin-top: 5px; font-size: .74rem; font-weight: 700; line-height: 1; }
+
+/* Logo on the left, menu on the right (flex + space-between on .site-header). */
+.site-nav { display: flex; gap: 2rem; align-items: center; }
+.site-nav > a, .nav-dropdown-toggle { font: inherit; font-weight: 600; color: inherit; text-decoration: none; }
+.site-nav > a { display: block; padding: .65rem 0; border-bottom: 2px solid transparent; }
+.site-nav > a[aria-current="page"], .site-nav > a:hover { border-color: var(--color-primary); }
+
+.nav-dropdown { position: relative; }
+.nav-dropdown-toggle { display: flex; align-items: center; gap: .5rem; padding: .65rem 0; background: none; border: 0; border-bottom: 2px solid transparent; cursor: pointer; }
+.nav-dropdown-toggle:hover, .nav-dropdown-toggle[aria-expanded="true"], .nav-dropdown-toggle.current { border-color: var(--color-primary); }
+.nav-chevron { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--motion-duration) var(--motion-easing); }
+.nav-dropdown-toggle[aria-expanded="true"] .nav-chevron { transform: rotate(180deg); }
+.dropdown-menu { position: absolute; top: calc(100% + 6px); left: 0; min-width: 280px; display: grid; padding: .4rem; background: #fff; border: 1px solid var(--color-line); border-radius: var(--radius); box-shadow: 0 10px 28px #0000001f; }
+.dropdown-menu[hidden] { display: none; }
+.dropdown-menu a { padding: .7rem .85rem; font-weight: 500; text-decoration: none; border-radius: var(--radius); }
+.dropdown-menu a:hover { background: var(--color-subtle); }
+.dropdown-menu a[aria-current="page"] { color: var(--color-primary); font-weight: 650; }
+
 .menu-toggle { display: none; }
 #page { min-height: 65vh; }
 #page:focus { outline: none; }
 .site-footer { min-height: 96px; padding-block: 1.5rem; background: var(--color-dark); color: var(--color-on-dark); font-size: .9rem; flex-wrap: wrap; }
-@media (max-width: 760px) {
-  .site-header { gap: .6rem; }
-  .wordmark { padding-left: 7px; }
-  .wordmark span { font-size: 1.35rem; }
-  .wordmark small { font-size: .55rem; letter-spacing: .15em; }
-  .header-phone { display: flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; margin-left: auto; }
-  .header-phone-icon { display: block; }
-  .header-phone-number { display: none; }
+/* Tablet and mobile: logo on the left, bare "stripes" button on the right.
+   The menu opens as a panel under the header. */
+@media (max-width: 1024px) {
   .menu-toggle {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: .4rem;
-    font: inherit;
-    font-size: .8rem;
     min-height: 44px;
     min-width: 44px;
+    margin-right: -10px;
+    padding: 0;
     color: var(--color-text);
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius);
-    background: #fff;
+    border: 0;
+    background: transparent;
     cursor: pointer;
   }
-  .menu-icon { width: 14px; height: 10px; border-block: 2px solid currentColor; position: relative; }
-  .menu-icon::after { content: ""; position: absolute; top: 2px; left: 0; width: 100%; border-top: 2px solid currentColor; }
-  .site-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: #fff; padding: .5rem var(--page-padding) 1rem; border-bottom: 1px solid var(--color-line); }
+  .menu-icon { width: 26px; height: 18px; border-block: 3px solid currentColor; position: relative; }
+  .menu-icon::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 3px; transform: translateY(-50%); background: currentColor; }
+  .site-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: #fff; padding: .5rem var(--page-padding) 1rem; border-bottom: 1px solid var(--color-line); box-shadow: 0 10px 28px #0000001f; }
   .menu-open .site-nav { display: grid; gap: 0; }
-  .site-nav a { padding: .9rem .1rem; border-bottom: 1px solid var(--color-line); }
-  .site-nav a[aria-current="page"] { color: var(--color-primary); }
+  .site-nav > a, .nav-dropdown-toggle { padding: .9rem .1rem; border-bottom: 1px solid var(--color-line); }
+  .site-nav > a[aria-current="page"] { color: var(--color-primary); }
+  .nav-dropdown-toggle { width: 100%; justify-content: space-between; }
+  .nav-dropdown-toggle:hover, .nav-dropdown-toggle[aria-expanded="true"], .nav-dropdown-toggle.current { border-bottom-color: var(--color-line); }
+  .nav-dropdown-toggle.current { color: var(--color-primary); }
+  .dropdown-menu { position: static; min-width: 0; padding: 0 0 0 .75rem; border: 0; border-radius: 0; box-shadow: none; }
+  .dropdown-menu a { padding: .8rem .1rem; border-radius: 0; border-bottom: 1px solid var(--color-line); }
 }
-
+@media (max-width: 760px) {
+  .site-header { gap: .6rem; }
+  .wordmark { padding-left: 8px; }
+  .wordmark-name { font-size: 1.8rem; }
+  .wordmark-sub { font-size: .62rem; margin-top: 4px; }
+}

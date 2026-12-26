@@ -16,6 +16,11 @@ const slides = [
     alt: "Талбайд ажиллаж буй KIROVETS трактор",
     width: 1200,
     height: 600,
+    // SAMPLE copy taken from the owner's example. Confirm model, power and wording
+    // with the company before publishing (docs/discovery/company-facts.md).
+    name: "K-743",
+    info: "435 морины хүчин чадалт Оросын трактор",
+    href: "#/products/category/tractors",
   },
   {
     src: "/img/k-with-green.jpg",
@@ -24,6 +29,10 @@ const slides = [
     alt: "Хөрс боловсруулах төхөөрөмж чирч буй трактор",
     width: 800,
     height: 600,
+    // Name and text come from the K-730M entry in catalog.ts.
+    name: "K-730M",
+    info: "300 морины хүчин чадалт К-7М цувралын трактор",
+    href: "#/products/kirovets-k-730m",
   },
 ];
 
@@ -68,20 +77,21 @@ defineComponent("neq-home-page", (root) => {
         `,
           )
           .join("")}
-      </div>
-      <div class="hero-bottom">
-        <div class="hero-copy">
-          <h1>Талбайн ажилд<br class="desktop-break"> тохирсон техник</h1>
-          <a class="button primary" href="#/products">Техник үзэх <span aria-hidden="true">→</span></a>
+        <div class="hero-shade" aria-hidden="true"></div>
+        <div class="hero-arrows">
+          <button type="button" class="hero-arrow previous" aria-label="Өмнөх зураг"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 3 6 12 15 21" /></svg></button>
+          <button type="button" class="hero-arrow next" aria-label="Дараагийн зураг"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 3 18 12 9 21" /></svg></button>
         </div>
-        <div class="hero-controls" role="group" aria-label="Зургийн удирдлага">
-          <button type="button" class="hero-arrow previous" aria-label="Өмнөх зураг">←</button>
-          <div class="hero-segments">
-            ${slides.map((_, index) => `<button type="button" data-select-slide="${index}" aria-label="${index + 1}-р зураг" aria-pressed="${index === 0}"></button>`).join("")}
-          </div>
-          <button type="button" class="hero-arrow next" aria-label="Дараагийн зураг">→</button>
-          <span class="sr-only hero-progress" aria-live="polite">1 / ${slides.length}</span>
+        <div class="hero-caption">
+          <h1 class="sr-only">Талбайн ажилд тохирсон техник</h1>
+          <p class="hero-name"></p>
+          <p class="hero-info"></p>
+          <a class="hero-button" href="#/products">Дэлгэрэнгүй</a>
         </div>
+        <div class="hero-segments" role="group" aria-label="Зургийн удирдлага">
+          ${slides.map((_, index) => `<button type="button" data-select-slide="${index}" aria-label="${index + 1}-р зураг" aria-pressed="${index === 0}"></button>`).join("")}
+        </div>
+        <span class="sr-only hero-progress" aria-live="polite">1 / ${slides.length}</span>
       </div>
     </header>
     <section class="section category-section" aria-labelledby="categories-title">
@@ -93,22 +103,20 @@ defineComponent("neq-home-page", (root) => {
             const photo = categoryPhotos[category.id];
             return `<a class="category-tile ${category.id}" href="#/products/category/${category.id}">
             <div class="category-photo"><img src="${photo.src}" alt="${photo.alt}" width="${photo.width}" height="${photo.height}" loading="lazy" decoding="async"></div>
-            <span class="category-name">${category.name}<span aria-hidden="true">→</span></span>
+            <span class="category-name">${category.name}</span>
           </a>`;
           })
           .join("")}
       </nav>
-      <p class="media-caption">Зургууд нь техникийн танилцуулга, ангиллын жишээ болно.</p>
     </section>
     <section class="section featured featured-home" aria-labelledby="featured-title">
-      <div class="section-heading"><h2 id="featured-title">Онцлох техник</h2><p>Монгол дахь албан ёсны дилер</p></div>
+      <div class="section-heading"><h2 id="featured-title">Монгол дахь албан ёсны дилер</h2></div>
       <div class="product-grid">${products.map(productCard).join("")}</div>
     </section>
     <section class="section" aria-labelledby="services-title">
       <h2 id="services-title">Үйлчилгээ</h2>
       ${servicesMarkup()}
-    </section>
-    <div class="section contact-section">${contactBanner()}</div>`;
+    </section>`;
 
   const current = createSignal(0);
   const slideImages = root.querySelectorAll<HTMLImageElement>("[data-slide]");
@@ -116,6 +124,9 @@ defineComponent("neq-home-page", (root) => {
     "[data-select-slide]",
   );
   const progress = root.querySelector<HTMLElement>(".hero-progress")!;
+  const heroName = root.querySelector<HTMLElement>(".hero-name")!;
+  const heroInfo = root.querySelector<HTMLElement>(".hero-info")!;
+  const heroButton = root.querySelector<HTMLAnchorElement>(".hero-button")!;
 
   function move(direction: number): void {
     current.update(
@@ -128,7 +139,7 @@ defineComponent("neq-home-page", (root) => {
   segments.forEach((button, index) => {
     button.addEventListener("click", () => current.set(index));
   });
-  root.querySelector(".hero-controls")?.addEventListener("keydown", (event) => {
+  root.querySelector(".hero")?.addEventListener("keydown", (event) => {
     const key = (event as KeyboardEvent).key;
     if (key === "ArrowLeft" || key === "ArrowRight") {
       event.preventDefault();
@@ -146,5 +157,9 @@ defineComponent("neq-home-page", (root) => {
       button.setAttribute("aria-pressed", String(index === slideIndex));
     });
     progress.textContent = `${index + 1} / ${slides.length}`;
+    const slide = slides[index];
+    heroName.textContent = slide.name;
+    heroInfo.textContent = slide.info;
+    heroButton.href = slide.href;
   });
 });

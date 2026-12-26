@@ -9,13 +9,15 @@
   </head>
   <body>
     <header class="site-header">
-      <a class="wordmark" href="#/" aria-label="Norbu Equipment — Нүүр"><span>NORBU</span><small>EQUIPMENT</small></a>
+      <a class="wordmark" href="#/" aria-label="Norbu Equipment — Нүүр"><span class="wordmark-name">NORBU</span><span class="wordmark-sub" aria-hidden="true"><span>E</span><span>Q</span><span>U</span><span>I</span><span>P</span><span>M</span><span>E</span><span>N</span><span>T</span></span></a>
       <nav id="site-navigation" class="site-nav" aria-label="Үндсэн цэс">
-        <a href="#/">Нүүр</a>
-        <a href="#/products">Техник</a>
+        <div class="nav-dropdown">
+          <button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-controls="product-menu">Бүтээгдэхүүн <svg class="nav-chevron" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><polyline points="1 1.5 6 6.5 11 1.5" /></svg></button>
+          <!-- Links are filled in by src/web/main.ts from the catalog categories. -->
+          <div id="product-menu" class="dropdown-menu" hidden></div>
+        </div>
         <a href="#/contact">Холбоо барих</a>
       </nav>
-      <a class="header-phone" href="tel:+97688106336" aria-label="+976 8810-6336"><img class="header-phone-icon" src="/img/call-svgrepo-com.svg" alt="" width="24" height="24" /><span class="header-phone-number">+976 8810-6336</span></a>
       <button class="menu-toggle" type="button" aria-label="Цэс" aria-expanded="false" aria-controls="site-navigation"><span aria-hidden="true" class="menu-icon"></span></button>
     </header>
     <main id="page" tabindex="-1"></main>

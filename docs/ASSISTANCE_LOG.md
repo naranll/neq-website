@@ -42,3 +42,27 @@ The design pass used pages 1, 4–5, 7 and 10–12 of `docs/reference/WEB YES - 
 The supplier photos and cabin descriptions refer to the [K-7M Standard manufacturer catalog](https://kirovets-ptz.com/catalog/selkhoztekhnika/selskohozyajstvennye-traktory/kirovets-k7m/), which includes K-730M. The photos show the series rather than a confirmed locally supplied machine. Publication permission for supplier media still requires confirmation.
 
 The `WebDev 26.11.22.pdf` file was rendered and reviewed. It is architecture lecture material. The separate grading brief is unavailable in `docs/course/`. The 3D viewer, WebAssembly implementation, and 80% authorship measurement remain pending. The cabin uses a photo gallery because a verified local panoramic or model asset is unavailable. See `docs/evidence/design-review/README.md` for the browser and performance results.
+
+## Header and hero redesign (2026-12-26)
+
+**Change.** Removed the header phone number/icon. Desktop header is now logo + a "Бүтээгдэхүүн" dropdown + "Холбоо барих" (`#/contact`); tablet/mobile (≤ 1024 px) show the logo and a frameless three-stripe menu button. The logo has a larger, bolder NORBU with EQUIPMENT spread to exactly the same width. The hero now has bare `<` `>` arrows at the sides of the photo, a bottom fade (clear for the top 80%, then darkening to the page's dark colour), and a stacked text block (product name, short intro, white pill "Дэлгэрэнгүй" button), left-aligned on desktop and centred on tablet/mobile.
+
+**Files.** `public/index.html`, `public/css/base.css`, `src/web/main.ts`, `src/web/app/pages/home-page.ts`, `public/css/components.css` (rebuilt output in `public/js/`).
+
+**What AI supplied.** The markup, CSS and TypeScript for the changes above, written to my instructions.
+
+**What I wrote or revised.** The layout requirements (what the header and hero must contain, where each item sits). _Update this line with anything you edit by hand._
+
+**Verified.** `npm run typecheck` and `npm run build` pass. Desktop, tablet and 390 px mobile layouts and the open dropdown and mobile menu were checked in screenshots.
+
+**Open items.** The first hero slide's "K-743 / 435 морины хүчин чадалт Оросын трактор" text is sample copy from my example and is not in the catalog; confirm the model and power with the company before publishing.
+
+## Contact page map (2026-12-26)
+
+**Change.** Added the supplied Google Maps embed to the contact page. Desktop: contact cards on the left, map on the right. Tablet/mobile (≤ 1024 px): cards first, map below. Added a "Байршил" card with the place name from the embed.
+
+**Files.** `src/web/app/pages/contact-page.ts`, `public/css/components.css` (rebuilt output in `public/js/`).
+
+**Verified.** `npm run typecheck` and `npm run build` pass; the desktop and tablet layouts were checked in screenshots. The map tiles themselves did not render in the headless test browser, so check them in a real browser.
+
+**Follow-up (same day).** Replaced the "Messenger pending" card with a Facebook card linking to the company page `https://www.facebook.com/people/NEQ/100063502214796/` (supplied by the owner; opens in a new tab). Removed `loading="lazy"` from the map iframe because the lazy iframe did not load in testing, and added an "open in Google Maps" link in the location card as a fallback.
