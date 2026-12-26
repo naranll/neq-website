@@ -1,18 +1,57 @@
 ﻿import { defineComponent } from "../../framework/component.js";
 import { createEffect, createSignal } from "../../framework/reactive.js";
 import { categories, products } from "../catalog.js";
-import { contactBanner, pageStyles, productCard, servicesMarkup } from "../presentation.js";
+import {
+  contactBanner,
+  pageStyles,
+  productCard,
+  servicesMarkup,
+} from "../presentation.js";
 
 const slides = [
-  { src: "/img/k-at-work.jpg", small: "/img/k-at-work-mobile.jpg", smallWidth: 780, alt: "Талбайд ажиллаж буй KIROVETS трактор", width: 1200, height: 600 },
-  { src: "/img/k-with-green.jpg", small: "/img/category-tillage.jpg", smallWidth: 640, alt: "Хөрс боловсруулах төхөөрөмж чирч буй трактор", width: 800, height: 600 },
+  {
+    src: "/img/tractor+vrlvvr.jpg",
+    small: "/img/tractor+vrlvvr.jpg",
+    smallWidth: 780,
+    alt: "Талбайд ажиллаж буй KIROVETS трактор",
+    width: 1200,
+    height: 600,
+  },
+  {
+    src: "/img/k-with-green.jpg",
+    small: "/img/category-tillage.jpg",
+    smallWidth: 640,
+    alt: "Хөрс боловсруулах төхөөрөмж чирч буй трактор",
+    width: 800,
+    height: 600,
+  },
 ];
 
 const categoryPhotos = {
-  tractors: { src: "/img/k730-card.jpg", alt: "KIROVETS трактор", width: 640, height: 640 },
-  tillage: { src: "/img/category-tillage.jpg", alt: "Хөрс боловсруулах төхөөрөмж", width: 640, height: 480 },
-  seeders: { src: "/img/featagro-st9000-card.jpg", alt: "FEATAGRO үрлүүр", width: 640, height: 335 },
-  sprayers: { src: "/img/category-sprayer.jpg", alt: "Талбайд ажиллаж буй цацагчийн жишээ зураг", width: 640, height: 360 },
+  tractors: {
+    src: "/img/k730-card.jpg",
+    alt: "KIROVETS трактор",
+    width: 640,
+    height: 640,
+  },
+  tillage: {
+    src: "/img/category-tillage.jpg",
+    alt: "Хөрс боловсруулах төхөөрөмж",
+    width: 640,
+    height: 480,
+  },
+  seeders: {
+    src: "/img/featagro-st9000-card.jpg",
+    alt: "FEATAGRO үрлүүр",
+    width: 640,
+    height: 335,
+  },
+  sprayers: {
+    src: "/img/category-sprayer.jpg",
+    alt: "Талбайд ажиллаж буй цацагчийн жишээ зураг",
+    width: 640,
+    height: 360,
+  },
 };
 
 defineComponent("neq-home-page", (root) => {
@@ -20,11 +59,15 @@ defineComponent("neq-home-page", (root) => {
     ${pageStyles}
     <header class="hero" aria-label="Хөдөө аж ахуйн техник">
       <div class="hero-image">
-        ${slides.map((slide, index) => `
+        ${slides
+          .map(
+            (slide, index) => `
           <img class="hero-slide ${index === 0 ? "active" : ""}" src="${slide.src}" srcset="${slide.small} ${slide.smallWidth}w, ${slide.src} ${slide.width}w" sizes="100vw" alt="${slide.alt}"
             width="${slide.width}" height="${slide.height}" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy" aria-hidden="true"'}
             data-slide="${index}">
-        `).join("")}
+        `,
+          )
+          .join("")}
       </div>
       <div class="hero-bottom">
         <div class="hero-copy">
@@ -44,13 +87,16 @@ defineComponent("neq-home-page", (root) => {
     <section class="section category-section" aria-labelledby="categories-title">
       <div class="section-heading"><h2 id="categories-title">Техникийн ангилал</h2><a class="text-link" href="#/products">Бүх техник →</a></div>
       <nav class="category-tiles" aria-label="Үндсэн техникийн ангилал">
-        ${categories.filter((category) => category.id !== "hay").map((category) => {
-          const photo = categoryPhotos[category.id];
-          return `<a class="category-tile ${category.id}" href="#/products/category/${category.id}">
+        ${categories
+          .filter((category) => category.id !== "hay")
+          .map((category) => {
+            const photo = categoryPhotos[category.id];
+            return `<a class="category-tile ${category.id}" href="#/products/category/${category.id}">
             <div class="category-photo"><img src="${photo.src}" alt="${photo.alt}" width="${photo.width}" height="${photo.height}" loading="lazy" decoding="async"></div>
             <span class="category-name">${category.name}<span aria-hidden="true">→</span></span>
           </a>`;
-        }).join("")}
+          })
+          .join("")}
       </nav>
       <p class="media-caption">Зургууд нь техникийн танилцуулга, ангиллын жишээ болно.</p>
     </section>
@@ -66,11 +112,15 @@ defineComponent("neq-home-page", (root) => {
 
   const current = createSignal(0);
   const slideImages = root.querySelectorAll<HTMLImageElement>("[data-slide]");
-  const segments = root.querySelectorAll<HTMLButtonElement>("[data-select-slide]");
+  const segments = root.querySelectorAll<HTMLButtonElement>(
+    "[data-select-slide]",
+  );
   const progress = root.querySelector<HTMLElement>(".hero-progress")!;
 
   function move(direction: number): void {
-    current.update((index) => (index + direction + slides.length) % slides.length);
+    current.update(
+      (index) => (index + direction + slides.length) % slides.length,
+    );
   }
 
   root.querySelector(".previous")?.addEventListener("click", () => move(-1));
@@ -98,4 +148,3 @@ defineComponent("neq-home-page", (root) => {
     progress.textContent = `${index + 1} / ${slides.length}`;
   });
 });
-

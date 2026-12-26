@@ -5,7 +5,7 @@ export const phone = "+976 8810-6336";
 export const phoneLink = "tel:+97688106336";
 
 export function categoryLinks(active = "", includeAll = false): string {
-  return `
+  return (`
     <nav class="categories" aria-label="Техникийн ангилал">
       ${includeAll ? `<a class="category ${active === "" ? "selected" : ""}" href="#/products" ${active === "" ? 'aria-current="page"' : ""}>Бүх техник</a>` : ""}
       ${categories.map((category) => `
@@ -14,7 +14,7 @@ export function categoryLinks(active = "", includeAll = false): string {
           <span>${category.name}</span><span aria-hidden="true">↗</span>
         </a>
       `).join("")}
-    </nav>`;
+    </nav>`);
 }
 
 export function specsMarkup(specs: Product["specs"]): string {

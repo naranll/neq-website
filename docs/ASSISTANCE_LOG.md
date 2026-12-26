@@ -2,6 +2,7 @@
 
 | Milestone | AI contribution | My work and verification |
 | --- | --- | --- |
+| 2026-12-25 mobile header | Codex updated the header HTML and responsive CSS to show the user-supplied call SVG on mobile, retain the desktop phone number, and remove visible menu text while keeping accessible labels and 44px touch targets. | User requested the header changes and supplied the SVG. Codex ran typecheck and build; visual browser review remains pending. |
 | Setup | AI supplied initial configuration, folder commands, and setup instructions. | I ran the setup locally and verified that /api/health returned HTTP 200. |
 | DOM and signals | AI drafted dom.ts and reactive.ts, and supplied the counter demo and import guidance. | I integrated the files, ran typecheck, and confirmed that the counter updated in the browser. |
 | Components and routing | AI drafted component.ts and router.ts and supplied browser demo snippets. | I integrated and tested a custom element and navigation between the two pages. |

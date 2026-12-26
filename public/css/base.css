@@ -34,6 +34,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--color-primary);
 .site-nav a[aria-current="page"], .site-nav a:hover { border-color: var(--color-primary); }
 .header-phone { font-weight: 700; text-decoration: none; white-space: nowrap; }
 .header-phone:hover { color: var(--color-primary); }
+.header-phone-icon { display: none; }
 .menu-toggle { display: none; }
 #page { min-height: 65vh; }
 #page:focus { outline: none; }
@@ -43,7 +44,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--color-primary);
   .wordmark { padding-left: 7px; }
   .wordmark span { font-size: 1.35rem; }
   .wordmark small { font-size: .55rem; letter-spacing: .15em; }
-  .header-phone { font-size: .8rem; margin-left: auto; }
+  .header-phone { display: flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; margin-left: auto; }
+  .header-phone-icon { display: block; }
+  .header-phone-number { display: none; }
   .menu-toggle {
     display: flex;
     align-items: center;
@@ -52,7 +55,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--color-primary);
     font: inherit;
     font-size: .8rem;
     min-height: 44px;
-    min-width: 54px;
+    min-width: 44px;
     color: var(--color-text);
     border: 1px solid var(--color-line);
     border-radius: var(--radius);
